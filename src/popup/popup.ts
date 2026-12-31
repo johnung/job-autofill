@@ -1,6 +1,6 @@
 // The toolbar popup. Opening it does nothing to the page; only Fill does.
 
-import { adapterForUrl } from '../adapters';
+import { adapterForUrl, supportedSiteNames } from '../adapters';
 import type { SiteAdapter } from '../adapters/types';
 import { ext } from '../platform';
 import { loadProfile } from '../profile/storage';
@@ -67,7 +67,7 @@ async function init(): Promise<void> {
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   const adapter = tab?.url ? adapterForUrl(tab.url) : undefined;
   if (tab?.id === undefined || !adapter) {
-    siteEl.textContent = 'Open a job application on Greenhouse to use Fill.';
+    siteEl.textContent = `Open a job application on ${supportedSiteNames()} to use Fill.`;
     return;
   }
   const tabId = tab.id;

@@ -1,0 +1,210 @@
+<!--
+  A fake Ashby application page, modelled on the markup Ashby renders on
+  jobs.ashbyhq.com (generated class names dropped; the stable
+  "ashby-..." class names kept). Company, questions and ids are made up.
+  Like the real thing it has no <form> element: everything is in div#form.
+-->
+<div id="root">
+  <div class="ashby-job-posting-header">
+    <input type="search" aria-label="Search jobs" />
+  </div>
+  <div class="ashby-job-posting-left-pane">
+    <h1 class="ashby-job-posting-heading">Fake Engineer</h1>
+  </div>
+  <div class="ashby-job-posting-right-pane">
+    <div id="form">
+      <div class="ashby-application-form-autofill-input-root">
+        <p class="ashby-application-form-autofill-input-title">Autofill from resume</p>
+        <input type="file" tabindex="-1" />
+      </div>
+
+      <div class="ashby-application-form-container">
+        <div class="ashby-application-form-section-container">
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="_systemfield_name">Name</label>
+            <div><input class="ashby-application-form-input-text" id="_systemfield_name" name="_systemfield_name" type="text" required value="" /></div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="_systemfield_email">Email</label>
+            <div><input class="ashby-application-form-input-text" id="_systemfield_email" name="_systemfield_email" type="email" required value="" /></div>
+          </div>
+
+          <!-- Phone with SMS consent radios in the same block, as on some boards. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000001">Phone</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000001" name="aaaaaaaa-0000-4000-8000-000000000001" type="tel" value="" /></div>
+            <div>
+              <label><input type="radio" name="sms-consent" value="yes" /> Yes - I consent to receiving SMS text messages</label>
+              <label><input type="radio" name="sms-consent" value="no" /> No - I do not consent to receiving SMS text messages</label>
+            </div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="_systemfield_resume">Resume</label>
+            <div class="ashby-application-form-input-file" role="presentation">
+              <input type="file" tabindex="-1" id="_systemfield_resume" />
+              <div class="ashby-application-form-input-file-dropzone">
+                <button class="ashby-application-form-input-file-dropzone-upload" type="button">Upload File</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location picker: the label's "for" points at nothing. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="_systemfield_location">Location</label>
+            <div>
+              <input class="ashby-application-form-input-autocomplete" placeholder="Start typing..." aria-autocomplete="list" aria-expanded="false" role="combobox" value="" />
+              <button type="button"></button>
+            </div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000002">LinkedIn Profile</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000002" name="aaaaaaaa-0000-4000-8000-000000000002" type="text" value="" /></div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000003">Github</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000003" name="aaaaaaaa-0000-4000-8000-000000000003" type="text" value="" /></div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000004">Website</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000004" name="aaaaaaaa-0000-4000-8000-000000000004" type="text" value="" /></div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000005">X</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000005" name="aaaaaaaa-0000-4000-8000-000000000005" type="text" value="" /></div>
+          </div>
+
+          <!-- Traps: about someone else. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000006">Has someone at Fakeco referred you for this role? If so, please share their name.</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000006" name="aaaaaaaa-0000-4000-8000-000000000006" type="text" value="" /></div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000007">Current company name</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000007" name="aaaaaaaa-0000-4000-8000-000000000007" type="text" value="" /></div>
+          </div>
+
+          <!-- Yes/No questions: two buttons and a hidden checkbox with no id. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000008">Will you now or in the future require Fakeco to sponsor an immigration case?</label>
+            <div class="ashby-application-form-input-yesno" role="group">
+              <button class="ashby-application-form-input-yesno-option" type="button" aria-pressed="false">Yes</button>
+              <button class="ashby-application-form-input-yesno-option" type="button" aria-pressed="false">No</button>
+              <input type="checkbox" tabindex="-1" name="aaaaaaaa-0000-4000-8000-000000000008" />
+            </div>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000009">Are you able to work from our office three days per week?</label>
+            <div class="ashby-application-form-input-yesno" role="group">
+              <button class="ashby-application-form-input-yesno-option" type="button" aria-pressed="false">Yes</button>
+              <button class="ashby-application-form-input-yesno-option" type="button" aria-pressed="false">No</button>
+              <input type="checkbox" tabindex="-1" name="aaaaaaaa-0000-4000-8000-000000000009" />
+            </div>
+          </div>
+
+          <!-- Saved answers. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000010">Why do you want to work here?</label>
+            <div class="ashby-application-form-question-description"><p>A few sentences is plenty.</p></div>
+            <textarea class="ashby-application-form-input-textarea" id="aaaaaaaa-0000-4000-8000-000000000010" name="aaaaaaaa-0000-4000-8000-000000000010" required></textarea>
+          </div>
+
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000011">How did you hear about this job?</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000011" name="aaaaaaaa-0000-4000-8000-000000000011" type="text" value="" /></div>
+          </div>
+
+          <fieldset class="ashby-application-form-input-checkbox-group">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000012">Where else did you see this role? (select all that apply)</label>
+            <div class="ashby-application-form-input-checkbox-group-option">
+              <span class="ashby-application-form-input-checkbox-group-option-checkbox"><input type="checkbox" id="opt-12-0" name="LinkedIn" /></span>
+              <label class="ashby-application-form-input-checkbox-group-option-label" for="opt-12-0">LinkedIn</label>
+            </div>
+            <div class="ashby-application-form-input-checkbox-group-option">
+              <span class="ashby-application-form-input-checkbox-group-option-checkbox"><input type="checkbox" id="opt-12-1" name="Fakeco Blog" /></span>
+              <label class="ashby-application-form-input-checkbox-group-option-label" for="opt-12-1">Fakeco Blog</label>
+            </div>
+          </fieldset>
+
+          <!-- Legal. -->
+          <div class="ashby-application-form-field-entry">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000013">Signature: type your full legal name</label>
+            <div><input class="ashby-application-form-input-text" id="aaaaaaaa-0000-4000-8000-000000000013" name="aaaaaaaa-0000-4000-8000-000000000013" type="text" value="" /></div>
+          </div>
+
+          <fieldset class="ashby-application-form-input-checkbox-group">
+            <label class="ashby-application-form-question-title" for="aaaaaaaa-0000-4000-8000-000000000014">Applicant Arbitration Agreement Acknowledgement</label>
+            <div class="ashby-application-form-input-checkbox-group-option">
+              <span class="ashby-application-form-input-checkbox-group-option-checkbox"><input type="checkbox" id="opt-14-0" name="I acknowledge" /></span>
+              <label class="ashby-application-form-input-checkbox-group-option-label" for="opt-14-0">I acknowledge that I have read the agreement.</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="ashby-survey-form-container">
+        <div class="ashby-application-form-container">
+          <div class="ashby-application-form-section-container">
+            <div class="ashby-application-form-section-header">
+              <h2 class="ashby-application-form-section-header-title">Diversity Survey</h2>
+            </div>
+            <div>
+              <fieldset class="ashby-application-form-input-radio-group">
+                <label class="ashby-application-form-question-title" for="bbbbbbbb-0000-4000-8000-000000000001">What is your current age?</label>
+                <div class="ashby-application-form-input-radio-group-option">
+                  <input class="ashby-application-form-input-radio-group-option-radio" type="radio" id="age-0" name="survey_age" />
+                  <label class="ashby-application-form-input-radio-group-option-label" for="age-0">Under 30</label>
+                </div>
+                <div class="ashby-application-form-input-radio-group-option">
+                  <input class="ashby-application-form-input-radio-group-option-radio" type="radio" id="age-1" name="survey_age" />
+                  <label class="ashby-application-form-input-radio-group-option-label" for="age-1">30 or older</label>
+                </div>
+              </fieldset>
+            </div>
+            <div>
+              <fieldset class="ashby-application-form-input-radio-group">
+                <label class="ashby-application-form-question-title" for="bbbbbbbb-0000-4000-8000-000000000002">What is your gender identity?</label>
+                <div class="ashby-application-form-input-radio-group-option">
+                  <input class="ashby-application-form-input-radio-group-option-radio" type="radio" id="gender-0" name="survey_gender" />
+                  <label class="ashby-application-form-input-radio-group-option-label" for="gender-0">Option A</label>
+                </div>
+                <div class="ashby-application-form-input-radio-group-option">
+                  <input class="ashby-application-form-input-radio-group-option-radio" type="radio" id="gender-1" name="survey_gender" />
+                  <label class="ashby-application-form-input-radio-group-option-label" for="gender-1">I prefer not to answer</label>
+                </div>
+              </fieldset>
+            </div>
+            <div>
+              <fieldset class="ashby-application-form-input-checkbox-group">
+                <label class="ashby-application-form-question-title" for="bbbbbbbb-0000-4000-8000-000000000003">Which of the following communities do you belong to?</label>
+                <div class="ashby-application-form-input-checkbox-group-option">
+                  <span class="ashby-application-form-input-checkbox-group-option-checkbox"><input type="checkbox" id="comm-0" name="Veteran" /></span>
+                  <label class="ashby-application-form-input-checkbox-group-option-label" for="comm-0">Veteran</label>
+                </div>
+                <div class="ashby-application-form-input-checkbox-group-option">
+                  <span class="ashby-application-form-input-checkbox-group-option-checkbox"><input type="checkbox" id="comm-1" name="None of the above" /></span>
+                  <label class="ashby-application-form-input-checkbox-group-option-label" for="comm-1">None of the above</label>
+                </div>
+              </fieldset>
+            </div>
+            <!-- A harmless-looking text box inside the survey: still never filled. -->
+            <div class="ashby-application-form-field-entry">
+              <label class="ashby-application-form-question-title" for="bbbbbbbb-0000-4000-8000-000000000004">Anything else you'd like to share?</label>
+              <div><input class="ashby-application-form-input-text" id="bbbbbbbb-0000-4000-8000-000000000004" name="bbbbbbbb-0000-4000-8000-000000000004" type="text" value="" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="ashby-application-form-submit-button" type="submit">Submit Application</button>
+    </div>
+  </div>
+</div>
+<div class="grecaptcha-badge"><textarea id="g-recaptcha-response" name="g-recaptcha-response"></textarea></div>

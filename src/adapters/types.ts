@@ -3,7 +3,7 @@
 
 import type { FieldSection } from '../fields';
 
-export type AdapterId = 'greenhouse';
+export type AdapterId = 'greenhouse' | 'ashby';
 
 export interface SiteAdapter {
   id: AdapterId;
