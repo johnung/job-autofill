@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "firstName": "Alex",
+  "lastName": "Example",
+  "preferredName": "",
+  "email": "alex.example@example.com",
+  "phone": "+1 212-555-0199",
+  "city": "Springfield",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/alex-example",
+    "github": "https://github.com/alex-example",
+    "portfolio": "https://alex.example.com"
+  },
+  "answers": [
+    {
+      "question": "How did you hear about this job?",
+      "answer": "I found this role on the company's careers page."
+    },
+    {
+      "question": "What is your notice period?",
+      "answer": "Two weeks from the date of an accepted offer."
+    }
+  ]
+}
