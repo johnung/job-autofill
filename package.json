@@ -5,7 +5,7 @@
   "description": "Browser extension that fills job application forms from a profile stored on your machine.",
   "type": "module",
   "engines": {
-    "node": ">=18.18"
+    "node": ">=26"
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
@@ -15,8 +15,8 @@
     "check:private": "node scripts/check-private.mjs --staged"
   },
   "devDependencies": {
-    "@types/node": "^18.19.130",
+    "@types/node": "^26.6.12",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
