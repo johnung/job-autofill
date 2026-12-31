@@ -1,0 +1,15 @@
+# Your real profile. Never commit it; the pre-commit hook also blocks it.
+profile.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+web-ext-artifacts/
+
+# Signing credentials (AMO API keys), used from M4 on
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+*.log
