@@ -4,7 +4,7 @@
   "lastName": "Example",
   "preferredName": "",
   "email": "alex.example@example.com",
-  "phone": "+1 212-555-0199",
+  "phone": "212-555-0199",
   "city": "Springfield",
   "links": {
     "linkedin": "https://www.linkedin.com/in/alex-example",

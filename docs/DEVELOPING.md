@@ -46,3 +46,21 @@ link, so use `about:addons`.
 Export your profile from the options page and move the file to the repo root
 as `profile.local.json` (it is gitignored). Without it, the pre-commit check
 can only block the file by name and warns on every commit.
+
+## Try Fill on a Greenhouse application
+
+1. `npm run build`, then **Reload** the add-on in `about:debugging`.
+2. Open a Greenhouse job page, e.g. `https://job-boards.greenhouse.io/<company>/jobs/<id>`,
+   and scroll to the application form.
+3. Click the toolbar button (puzzle-piece menu → **Job Autofill** if it isn't
+   pinned), then **Fill**.
+4. Filled fields get a green outline. The popup lists what was filled (and
+   from which profile field) and what was left for you, with the reason.
+5. Nothing is submitted. Check the form, then fill the rest by hand.
+
+No site permission is needed: clicking the toolbar button grants the
+extension one-time access to that tab (`activeTab`). Other sites are refused.
+
+If something looks wrong: `about:debugging` → **Inspect** shows errors from
+the popup; the page's own devtools console shows errors from `content.js`.
+The extension never logs profile values, so neither shows your data.

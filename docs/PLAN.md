@@ -9,6 +9,10 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
   The adapter registry refuses any site that isn't Greenhouse, Ashby or Lever.
 - No background script for now. The popup does the work.
 - Browser API access only through `src/platform.ts`.
+- Never filled: dropdowns/comboboxes (including Greenhouse's city field and
+  the phone country picker), checkboxes, radios, files. You choose those
+  yourself. Save your phone number without a country code, since the
+  country picker supplies it.
 - Profile lives in `storage.local` only (never `storage.sync`).
 - The page receives only the values being filled. Matching runs in the popup.
 
@@ -17,9 +21,9 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
 - [x] **M0 – Guardrails.** `.gitignore`, `profile.example.json`, private-data
       hooks with tests, TypeScript + Vitest setup.
 - [x] **M1a – Profile.** Options page, `storage.local`, JSON import/export.
-      (Built; waiting on a manual test in Firefox.)
-- [ ] **M1b – Greenhouse in Firefox.** Popup, scan, match, fill, report;
-      temporary-load steps.
+      Tested in Firefox.
+- [x] **M1b – Greenhouse in Firefox.** Popup, scan, match, fill, report;
+      temporary-load steps. (Built; waiting on a test on a real form.)
   - Never-fill "address" must not block "Email address".
   - Name matching must not catch "Company name", "School name",
     "Reference name" or a referrer's name.
@@ -28,6 +32,9 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
   - Use the value setter that matches the element (`HTMLInputElement` vs
     `HTMLTextAreaElement`). Test both.
   - Tests for every rule above, against fake HTML forms.
+  - Extension pages' CSP has `connect-src 'none'`; a guardrail test fails on
+    network APIs, `console.*`, clicks/submits in page code, or profile code
+    in the content script.
 - [ ] **M2 – Ashby adapter.**
 - [ ] **M3 – Lever adapter.**
 - [ ] **M4 – Mozilla signing (unlisted).** First read Mozilla's *current*
