@@ -1,6 +1,6 @@
 {
   "name": "job-autofill",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Browser extension that fills job application forms from a profile stored on your machine.",
   "type": "module",
@@ -9,14 +9,22 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "start": "web-ext run --source-dir dist/firefox --url about:addons",
+    "lint:firefox": "npm run build && web-ext lint --source-dir dist/firefox",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check:private": "node scripts/check-private.mjs --staged"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "web-ext": "^10.10.0"
   }
 }

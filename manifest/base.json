@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Job Autofill",
+  "description": "Fills job application forms from a profile stored only on this computer. Nothing happens until you click Fill.",
+  "permissions": ["storage"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
