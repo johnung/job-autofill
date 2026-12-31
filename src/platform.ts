@@ -14,8 +14,35 @@ export interface StorageArea {
   remove(key: string): Promise<void>;
 }
 
+export interface Tab {
+  id?: number;
+  url?: string; // readable for the active tab once you click the toolbar button (activeTab)
+}
+
+export interface InjectionResult<R> {
+  result?: R;
+}
+
+export interface ScriptingApi {
+  /** Load a bundled script file into the tab. */
+  executeScript(injection: { target: { tabId: number }; files: string[] }): Promise<InjectionResult<unknown>[]>;
+  /**
+   * Run one function in the tab. The browser sends the function's source
+   * text, so it can't use variables from this file: only its args, which are
+   * copied as JSON-like data.
+   */
+  executeScript<A extends unknown[], R>(injection: {
+    target: { tabId: number };
+    func: (...args: A) => R;
+    args: A;
+  }): Promise<InjectionResult<R>[]>;
+}
+
 export interface ExtensionApi {
   storage: { local: StorageArea };
+  tabs: { query(query: { active: true; currentWindow: true }): Promise<Tab[]> };
+  scripting: ScriptingApi;
+  runtime: { openOptionsPage(): Promise<void> };
 }
 
 type Globals = { browser?: ExtensionApi; chrome?: ExtensionApi };
