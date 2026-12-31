@@ -1,5 +1,11 @@
 // Works out the label a person sees for a form control, the way a screen
-// reader does: aria-labelledby first, then <label>, then aria-label.
+// reader does: aria-labelledby first, then <label>, then aria-label. When
+// the page labels a control badly, the site adapter can point at its
+// question instead.
+
+import type { SiteAdapter } from '../adapters/types';
+
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 function visibleText(node: Element): string {
   const copy = node.cloneNode(true) as Element;
@@ -15,16 +21,47 @@ function clean(text: string): string {
 
 // For these, the question is usually on the surrounding group ("Resume/CV")
 // and the control's own label is generic ("Attach", "Yes"). They are never
-// filled; the group name just makes the report readable.
+// filled; the question just makes the report readable.
 const GROUPED_TYPES = new Set(['file', 'checkbox', 'radio']);
 
-export function labelOf(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): string {
-  const own = ownLabel(el);
-  if (!(el instanceof HTMLInputElement) || !GROUPED_TYPES.has(el.type)) return own;
+const isGrouped = (el: Control) => el instanceof HTMLInputElement && GROUPED_TYPES.has(el.type);
 
-  const groupIds = el.closest('[role="group"][aria-labelledby], [role="radiogroup"][aria-labelledby]')?.getAttribute('aria-labelledby');
-  const group = groupIds ? textOfIds(el.ownerDocument, groupIds) : '';
-  return group && group !== own ? clean(`${group}: ${own}`) : own;
+export function labelOf(el: Control, adapter?: SiteAdapter): string {
+  const own = ownLabel(el);
+  if (!own) return adapterQuestion(el, adapter);
+  if (!isGrouped(el)) return own;
+
+  const question = questionOf(el, adapter);
+  return question && question !== own ? clean(`${question}: ${own}`) : own;
+}
+
+/**
+ * The question a file, checkbox or radio belongs to: its ARIA group's name,
+ * or what the site adapter finds. Empty if neither says.
+ */
+export function questionOf(el: Control, adapter?: SiteAdapter): string {
+  return ariaGroupName(el) || adapterQuestion(el, adapter);
+}
+
+/** The element a checkbox or radio's question comes from, used to put a group's options in one row. */
+export function questionElementOf(el: Control, adapter?: SiteAdapter): Element | null {
+  return (
+    el.closest('[role="group"][aria-labelledby], [role="radiogroup"][aria-labelledby]') ??
+    adapter?.questionElement?.(el) ??
+    null
+  );
+}
+
+function ariaGroupName(el: Control): string {
+  const ids = el
+    .closest('[role="group"][aria-labelledby], [role="radiogroup"][aria-labelledby]')
+    ?.getAttribute('aria-labelledby');
+  return ids ? textOfIds(el.ownerDocument, ids) : '';
+}
+
+function adapterQuestion(el: Control, adapter?: SiteAdapter): string {
+  const node = adapter?.questionElement?.(el);
+  return node ? clean(visibleText(node)) : '';
 }
 
 function textOfIds(doc: Document, ids: string): string {
@@ -38,7 +75,7 @@ function textOfIds(doc: Document, ids: string): string {
   );
 }
 
-function ownLabel(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): string {
+function ownLabel(el: Control): string {
   const doc = el.ownerDocument;
 
   const labelledBy = el.getAttribute('aria-labelledby');

@@ -5,12 +5,14 @@
 // It never sees your profile, only the FillItems the popup sends it.
 
 import { adapterById } from '../adapters';
+import type { SiteAdapter } from '../adapters/types';
 import type { ContentApi } from '../fields';
 import { fillFields } from './fill';
 import { scanForm, type FormControl } from './scan';
 
 // ref ("f3") -> element, from the latest scan. Lives only as long as this page.
 const refs = new Map<string, FormControl>();
+let scannedWith: SiteAdapter | undefined;
 
 const api: ContentApi = {
   scan(adapterId) {
@@ -20,10 +22,11 @@ const api: ContentApi = {
     if (!form) {
       return { ok: false, error: 'No application form found on this page. Open the application form and try again.' };
     }
+    scannedWith = adapter;
     return { ok: true, fields: scanForm(form, adapter, refs) };
   },
   fill(items) {
-    return fillFields(items, refs);
+    return fillFields(items, refs, scannedWith);
   },
 };
 

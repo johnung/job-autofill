@@ -2,7 +2,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fillFields, setNativeValue } from '../../src/content/fill';
 import { labelOf } from '../../src/content/labels';
-import type { FormControl } from '../../src/content/scan';
+import { scanForm, type FormControl } from '../../src/content/scan';
+import type { SiteAdapter } from '../../src/adapters/types';
 
 /**
  * Mimics what React does to a controlled input: it redefines `value` on the
@@ -71,6 +72,12 @@ describe('setNativeValue (React-safe)', () => {
   });
 });
 
+// An adapter for a site whose labels point at nothing: the question is the
+// .q element in the same .entry block.
+const adapter = {
+  questionElement: (el: Element) => el.closest('.entry')?.querySelector('.q') ?? null,
+} as unknown as SiteAdapter;
+
 describe('labelOf', () => {
   it('drops aria-hidden required markers and prefers aria-labelledby', () => {
     document.body.innerHTML = `
@@ -90,6 +97,45 @@ describe('labelOf', () => {
     expect(label('e')).toBe('');
     expect(label('f')).toBe('Resume/CV: Attach'); // file input: group name added
     expect(label('g2')).toBe('Notes'); // text input: own label only
+  });
+
+  it("uses the adapter's question only when the control has no label of its own", () => {
+    document.body.innerHTML = `
+      <div class="entry"><label class="q" for="missing">Location</label><input id="a" role="combobox" /></div>
+      <div class="entry"><label class="q" for="b">Email</label><input id="b" /></div>
+      <div class="entry"><span class="q">Pronouns</span><label><input id="c" type="radio" /> Option A</label></div>`;
+    const label = (id: string, withAdapter = true) =>
+      labelOf(document.getElementById(id) as HTMLInputElement, withAdapter ? adapter : undefined);
+    expect(label('a')).toBe('Location');
+    expect(label('a', false)).toBe(''); // without the adapter: no label, so never filled
+    expect(label('b')).toBe('Email');
+    expect(label('c')).toBe('Pronouns: Option A');
+  });
+
+  it('fill compares labels the same way the scan made them', () => {
+    document.body.innerHTML = '<div class="entry"><label class="q" for="x">Email</label><input id="e" /></div>';
+    const refs = new Map([['f0', document.getElementById('e') as HTMLInputElement]]);
+    const item = { ref: 'f0', label: 'Email', value: 'fake@example.com' };
+    expect(fillFields([item], refs)[0]).toMatchObject({ reason: 'Field label changed after the scan' });
+    expect(fillFields([item], refs, adapter)[0]).toEqual({ ref: 'f0', filled: true });
+  });
+});
+
+describe('scanForm', () => {
+  it('reports a group of checkbox or radio options once, under its question', () => {
+    document.body.innerHTML = `<form>
+      <fieldset class="entry"><span class="q">Pick any</span>
+        <label><input type="checkbox" name="one" /> One</label>
+        <label><input type="checkbox" name="two" /> Two</label></fieldset>
+      <label><input type="radio" name="r" /> Yes</label><label><input type="radio" name="r" /> No</label>
+      <label><input type="checkbox" /> I agree</label>
+    </form>`;
+    const fields = scanForm(document.querySelector('form')!, { ...adapter, sectionOf: () => undefined }, new Map());
+    expect(fields.map((f) => [f.label, f.kind])).toEqual([
+      ['Pick any', 'checkbox'],
+      ['Yes', 'radio'], // same name, no question: still one row
+      ['I agree', 'checkbox'],
+    ]);
   });
 });
 

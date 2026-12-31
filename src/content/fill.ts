@@ -1,6 +1,7 @@
 // Puts values into the page, one planned field at a time.
 // Never clicks, never submits, never touches a field outside the plan.
 
+import type { SiteAdapter } from '../adapters/types';
 import { FILLABLE_KINDS, type FillItem, type FillOutcome } from '../fields';
 import { labelOf } from './labels';
 import { hasText, kindOf, type FormControl } from './scan';
@@ -32,7 +33,7 @@ function highlight(el: HTMLElement): void {
   el.dataset.jobAutofill = 'filled';
 }
 
-function fillOne(item: FillItem, refs: Map<string, FormControl>): FillOutcome {
+function fillOne(item: FillItem, refs: Map<string, FormControl>, adapter?: SiteAdapter): FillOutcome {
   const skip = (reason: string): FillOutcome => ({ ref: item.ref, filled: false, reason });
 
   // The page may have re-rendered since the scan. Check again, right before
@@ -42,7 +43,7 @@ function fillOne(item: FillItem, refs: Map<string, FormControl>): FillOutcome {
   if (el instanceof HTMLSelectElement || !FILLABLE_KINDS.has(kindOf(el))) {
     return skip('Field changed type after the scan');
   }
-  if (labelOf(el) !== item.label) return skip('Field label changed after the scan');
+  if (labelOf(el, adapter) !== item.label) return skip('Field label changed after the scan');
   if (hasText(el)) return skip('Field got text after the scan');
 
   setNativeValue(el, item.value);
@@ -51,6 +52,7 @@ function fillOne(item: FillItem, refs: Map<string, FormControl>): FillOutcome {
   return { ref: item.ref, filled: true };
 }
 
-export function fillFields(items: FillItem[], refs: Map<string, FormControl>): FillOutcome[] {
-  return items.map((item) => fillOne(item, refs));
+/** `adapter` must be the one the scan used, so labels are compared the same way. */
+export function fillFields(items: FillItem[], refs: Map<string, FormControl>, adapter?: SiteAdapter): FillOutcome[] {
+  return items.map((item) => fillOne(item, refs, adapter));
 }

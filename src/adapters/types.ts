@@ -18,6 +18,14 @@ export interface SiteAdapter {
   /** A special section the field is in, such as the voluntary self-identification survey. */
   sectionOf(el: Element): FieldSection | undefined;
 
+  /**
+   * Optional. The element holding the question for a control the page doesn't
+   * label properly (no matching <label for>, no ARIA). Used for the report,
+   * for comparing labels again before filling, and to group checkbox and
+   * radio options under one question.
+   */
+  questionElement?(el: Element): Element | null;
+
   // Room for the later "Save this job" feature:
   // extractJob?(doc: Document): { title: string; company: string; url: string };
 }
