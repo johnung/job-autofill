@@ -47,11 +47,14 @@ Export your profile from the options page and move the file to the repo root
 as `profile.local.json` (it is gitignored). Without it, the pre-commit check
 can only block the file by name and warns on every commit.
 
-## Try Fill on a Greenhouse application
+## Try Fill on a Greenhouse or Ashby application
 
 1. `npm run build`, then **Reload** the add-on in `about:debugging`.
-2. Open a Greenhouse job page, e.g. `https://job-boards.greenhouse.io/<company>/jobs/<id>`,
-   and scroll to the application form.
+2. Open an application form:
+   - Greenhouse: `https://job-boards.greenhouse.io/<company>/jobs/<id>`, then
+     scroll to the form.
+   - Ashby: `https://jobs.ashbyhq.com/<company>/<job id>/application` (the
+     **Application** tab of a job).
 3. Click the toolbar button (puzzle-piece menu → **Job Autofill** if it isn't
    pinned), then **Fill**.
 4. Filled fields get a green outline. The popup lists what was filled (and

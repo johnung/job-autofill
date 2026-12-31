@@ -10,7 +10,8 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
 - No background script for now. The popup does the work.
 - Browser API access only through `src/platform.ts`.
 - Never filled: dropdowns/comboboxes (including Greenhouse's city field and
-  the phone country picker), checkboxes, radios, files. You choose those
+  the phone country picker, and Ashby's location picker), checkboxes,
+  radios, Yes/No buttons, files. You choose those
   yourself. Save your phone number without a country code, since the
   country picker supplies it.
 - Profile lives in `storage.local` only (never `storage.sync`).
@@ -23,7 +24,7 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
 - [x] **M1a – Profile.** Options page, `storage.local`, JSON import/export.
       Tested in Firefox.
 - [x] **M1b – Greenhouse in Firefox.** Popup, scan, match, fill, report;
-      temporary-load steps. (Built; waiting on a test on a real form.)
+      temporary-load steps. Tested on a real form.
   - Never-fill "address" must not block "Email address".
   - Name matching must not catch "Company name", "School name",
     "Reference name" or a referrer's name.
@@ -35,7 +36,18 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
   - Extension pages' CSP has `connect-src 'none'`; a guardrail test fails on
     network APIs, `console.*`, clicks/submits in page code, or profile code
     in the content script.
-- [ ] **M2 – Ashby adapter.**
+- [x] **M2 – Ashby adapter.** Tested on a real form.
+  - Ashby has no `<form>`: the adapter uses `div#form`, which holds the
+    questions, the diversity survey and the Submit button.
+  - Location pickers and Yes/No buttons have labels that point at nothing;
+    the adapter's optional `questionElement` finds their question so the
+    report is readable and never-fill rules can see it.
+  - Checkbox and radio options are reported once per question, not once per
+    option. They are still never filled.
+  - The diversity survey (`.ashby-survey-form-container`) is never filled.
+  - Ashby's own "Autofill from resume" upload is a file input: never touched.
+  - Checked against five real Ashby forms rendered in headless Chrome, using
+    the fake test profile.
 - [ ] **M3 – Lever adapter.**
 - [ ] **M4 – Mozilla signing (unlisted).** First read Mozilla's *current*
       signing docs, including whether the manifest must declare data
