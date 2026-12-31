@@ -1,4 +1,5 @@
 import type { FieldInfo } from '../src/fields';
+import type { ScriptingApi } from '../src/platform';
 import { emptyProfile, type Profile } from '../src/profile/schema';
 
 /** A plain, empty, labelled text field; override what a test cares about. */
@@ -36,3 +37,19 @@ export const FAKE_PROFILE: Profile = {
     { question: 'Unused saved question?', answer: 'Fake unused answer' },
   ],
 };
+
+/** Stands in for browser.scripting, running everything in this jsdom page and recording calls. */
+export function fakeScripting() {
+  const sentArgs: unknown[] = [];
+  const api: ScriptingApi = {
+    async executeScript(injection: { files?: string[]; func?: (...a: unknown[]) => unknown; args?: unknown[] }) {
+      if (injection.files) {
+        await import('../src/content/index'); // what content.js contains
+        return [{}];
+      }
+      sentArgs.push(...(injection.args ?? []));
+      return [{ result: injection.func!(...(injection.args ?? [])) }];
+    },
+  } as ScriptingApi;
+  return { api, sentArgs };
+}

@@ -5,27 +5,10 @@ import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { adapterForUrl } from '../src/adapters';
 import { greenhouse } from '../src/adapters/greenhouse';
-import type { ScriptingApi } from '../src/platform';
 import { runFill, type ReportRow } from '../src/popup/run';
-import { FAKE_PROFILE } from './helpers';
+import { FAKE_PROFILE, fakeScripting } from './helpers';
 
 const html = readFileSync(resolve(__dirname, 'fixtures/greenhouse.html'), 'utf8');
-
-/** Stands in for browser.scripting, running everything in this jsdom page and recording calls. */
-function fakeScripting() {
-  const sentArgs: unknown[] = [];
-  const api: ScriptingApi = {
-    async executeScript(injection: { files?: string[]; func?: (...a: unknown[]) => unknown; args?: unknown[] }) {
-      if (injection.files) {
-        await import('../src/content/index'); // what content.js contains
-        return [{}];
-      }
-      sentArgs.push(...(injection.args ?? []));
-      return [{ result: injection.func!(...(injection.args ?? [])) }];
-    },
-  } as ScriptingApi;
-  return { api, sentArgs };
-}
 
 const value = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
 
