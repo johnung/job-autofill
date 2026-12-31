@@ -68,7 +68,8 @@ function main(argv) {
     say(`BLOCKED: ${loaded.error} Fix the file so the check can run.`);
     return 1;
   }
-  if (loaded.missing) {
+  // Both hooks run on every commit; warn from pre-commit only, so it shows once.
+  if (loaded.missing && mode === '--staged') {
     say(`WARNING: ${PROFILE_FILENAME} not found in the repo root, so this check`);
     say('cannot see your email, phone or saved answers. It protects nothing until');
     say('you export your profile there from the options page.');

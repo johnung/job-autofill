@@ -188,7 +188,8 @@ describe('git hooks (integration)', () => {
     git('add', 'ok.txt');
     const r = commit('Add ok');
     expect(r.status).toBe(0);
-    expect(r.output).toContain('WARNING: profile.local.json not found');
+    // Once, not once per hook.
+    expect(r.output.match(/WARNING: profile\.local\.json not found/g)).toHaveLength(1);
   });
 
   it('fails closed on an unreadable profile without echoing its content', () => {
