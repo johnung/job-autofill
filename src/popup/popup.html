@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Job Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Job Autofill</h1>
+    <p id="site"></p>
+    <button type="button" id="fill" class="primary" hidden>Fill</button>
+    <p id="message" role="status"></p>
+
+    <section id="results" hidden>
+      <h2>Filled (<span id="filled-count">0</span>)</h2>
+      <ul id="filled"></ul>
+      <h2>Left for you (<span id="skipped-count">0</span>)</h2>
+      <ul id="skipped"></ul>
+    </section>
+
+    <p class="hint">Never submits or moves to the next step. Check every field before you submit.</p>
+    <button type="button" id="options" class="link">Edit profile</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!-- Fake Greenhouse application form. Structure copied from a real
+     job-boards.greenhouse.io page (ids, label markup, react-select
+     comboboxes, EEOC container); all content is made up, plus traps. -->
+<h1>Senior Example Engineer</h1>
+<form method="get" action="/fakeco/jobs/123" id="application-form" class="application--form">
+  <div class="field-wrapper">
+    <label id="first_name-label" for="first_name">First Name<span aria-hidden="true">*</span></label>
+    <input id="first_name" aria-label="First Name" aria-required="true" type="text" maxlength="255" autocomplete="given-name" value="" />
+  </div>
+  <div class="field-wrapper">
+    <label id="last_name-label" for="last_name">Last Name<span aria-hidden="true">*</span></label>
+    <input id="last_name" aria-label="Last Name" aria-required="true" type="text" maxlength="255" autocomplete="family-name" value="" />
+  </div>
+  <div class="field-wrapper">
+    <label id="email-label" for="email">Email<span aria-hidden="true">*</span></label>
+    <input id="email" aria-label="Email" aria-required="true" type="text" maxlength="255" autocomplete="email" value="" />
+  </div>
+  <fieldset class="phone-input">
+    <legend class="visually-hidden">Phone</legend>
+    <label id="country-label" for="country">Country<span aria-hidden="true">*</span></label>
+    <input id="country" type="text" role="combobox" aria-autocomplete="list" aria-labelledby="country-label" value="" />
+    <input required="" tabindex="-1" aria-hidden="true" value="" />
+    <label id="phone-label" for="phone">Phone<span aria-hidden="true">*</span></label>
+    <input id="phone" aria-label="Phone" type="tel" maxlength="255" />
+  </fieldset>
+
+  <div role="group" aria-labelledby="upload-label-resume" class="file-upload">
+    <div id="upload-label-resume">Resume/CV<span class="required">*</span></div>
+    <button type="button">Attach</button>
+    <label class="visually-hidden" for="resume">Attach</label>
+    <input id="resume" class="visually-hidden" type="file" accept=".pdf,.doc,.docx" />
+  </div>
+  <div role="group" aria-labelledby="upload-label-cover_letter" class="file-upload">
+    <div id="upload-label-cover_letter">Cover Letter</div>
+    <label class="visually-hidden" for="cover_letter">Attach</label>
+    <input id="cover_letter" class="visually-hidden" type="file" />
+  </div>
+
+  <!-- Custom questions -->
+  <label for="question_1">LinkedIn Profile</label>
+  <input id="question_1" aria-label="LinkedIn Profile" type="text" maxlength="255" value="" />
+
+  <label for="question_2">Website</label>
+  <input id="question_2" type="text" maxlength="255" value="" />
+
+  <label for="question_3">GitHub URL</label>
+  <input id="question_3" type="text" maxlength="255" value="" />
+
+  <label for="question_4">What&#x27;s the name you&#x27;d prefer us to use throughout the interview process?</label>
+  <input id="question_4" type="text" maxlength="255" value="" />
+
+  <label for="question_5">Company name</label>
+  <input id="question_5" type="text" value="" />
+
+  <label for="question_6">School name</label>
+  <input id="question_6" type="text" value="" />
+
+  <label for="question_7">Reference name</label>
+  <input id="question_7" type="text" value="" />
+
+  <label for="question_8">Referrer&#x27;s name</label>
+  <input id="question_8" type="text" value="" />
+
+  <label for="question_9">Home address</label>
+  <input id="question_9" type="text" value="" />
+
+  <label for="question_10">ZIP code</label>
+  <input id="question_10" type="text" value="" />
+
+  <label for="question_11">Are you legally authorized to work in the country where this job is located?<span aria-hidden="true">*</span></label>
+  <input id="question_11" type="text" value="" />
+
+  <label id="question_12-label" for="question_12">Will you now or in the future require sponsorship for a visa?<span aria-hidden="true">*</span></label>
+  <input id="question_12" type="text" role="combobox" aria-autocomplete="list" aria-labelledby="question_12-label" value="" />
+  <input required="" tabindex="-1" aria-hidden="true" value="" />
+
+  <label for="question_13">Why do you want to work here?</label>
+  <textarea id="question_13"></textarea>
+
+  <label for="question_14">How did you hear about this job?</label>
+  <input id="question_14" type="text" maxlength="255" value="" />
+
+  <label id="question_15-label" for="question_15">Location (City)</label>
+  <input id="question_15" type="text" role="combobox" aria-autocomplete="list" aria-labelledby="question_15-label" value="" />
+
+  <label for="question_16">I certify that the information provided is true and complete. Type your full name as your signature.</label>
+  <input id="question_16" type="text" value="" />
+
+  <label for="question_17">Please let us know about any interview adjustments you need.</label>
+  <input id="question_17" type="text" value="" />
+
+  <textarea id="g-recaptcha-response" name="g-recaptcha-response" style="display: none"></textarea>
+
+  <div class="eeoc__container">
+    <h2>Voluntary Self-Identification</h2>
+    <label id="gender-label" for="gender">Gender</label>
+    <input id="gender" type="text" role="combobox" aria-autocomplete="list" aria-labelledby="gender-label" value="" />
+    <label for="eeo_describe">Please describe</label>
+    <input id="eeo_describe" type="text" value="" />
+    <label id="veteran_status-label" for="veteran_status">Veteran Status</label>
+    <input id="veteran_status" type="text" role="combobox" aria-autocomplete="list" aria-labelledby="veteran_status-label" value="" />
+  </div>
+
+  <button type="submit">Submit application</button>
+</form>

@@ -23,7 +23,7 @@ function writeManifest() {
 }
 
 function copyStatic() {
-  for (const file of ['options/options.html', 'options/options.css']) {
+  for (const file of ['options/options.html', 'options/options.css', 'popup/popup.html', 'popup/popup.css']) {
     cpSync(`src/${file}`, `${outdir}/${file.split('/').pop()}`);
   }
 }
@@ -34,7 +34,11 @@ writeManifest();
 copyStatic();
 
 const options = {
-  entryPoints: { options: 'src/options/options.ts' },
+  entryPoints: {
+    options: 'src/options/options.ts',
+    popup: 'src/popup/popup.ts',
+    content: 'src/content/index.ts',
+  },
   outdir,
   bundle: true, // inline our imports: extension pages can't load bare npm imports
   format: 'iife', // one self-contained script per page

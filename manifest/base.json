@@ -2,9 +2,16 @@
   "manifest_version": 3,
   "name": "Job Autofill",
   "description": "Fills job application forms from a profile stored only on this computer. Nothing happens until you click Fill.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_title": "Job Autofill",
+    "default_popup": "popup.html"
+  },
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
   }
 }
