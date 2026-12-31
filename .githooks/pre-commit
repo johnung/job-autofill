@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks profile.local.json and its private values from being committed.
+exec node "$(dirname "$0")/../scripts/check-private.mjs" --staged

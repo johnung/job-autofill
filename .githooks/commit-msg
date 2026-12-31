@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks private profile values in the commit message itself.
+exec node "$(dirname "$0")/../scripts/check-private.mjs" --commit-msg "$1"
