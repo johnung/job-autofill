@@ -16,7 +16,8 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
 
 - [x] **M0 – Guardrails.** `.gitignore`, `profile.example.json`, private-data
       hooks with tests, TypeScript + Vitest setup.
-- [ ] **M1a – Profile.** Options page, `storage.local`, JSON import/export.
+- [x] **M1a – Profile.** Options page, `storage.local`, JSON import/export.
+      (Built; waiting on a manual test in Firefox.)
 - [ ] **M1b – Greenhouse in Firefox.** Popup, scan, match, fill, report;
       temporary-load steps.
   - Never-fill "address" must not block "Email address".
@@ -31,7 +32,9 @@ walkthrough of the key decisions, and 2–3 check-your-understanding questions.
 - [ ] **M3 – Lever adapter.**
 - [ ] **M4 – Mozilla signing (unlisted).** First read Mozilla's *current*
       signing docs, including whether the manifest must declare data
-      collection permissions.
+      collection permissions. (M1a added `data_collection_permissions:
+      { required: ["none"] }` because `web-ext lint` flagged it as required
+      for new add-ons. Confirm against the docs in M4.)
 - [ ] **M5 – Chrome build + final README.**
 
 ## Later (not now)

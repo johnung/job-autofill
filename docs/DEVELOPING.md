@@ -1,0 +1,48 @@
+# Developing
+
+Requires Node 26 (see `.nvmrc`) and Firefox 140 or newer.
+
+```sh
+npm install          # also points git at .githooks (the private-data check)
+npm test             # unit tests (fake data only)
+npm run typecheck
+npm run build        # -> dist/firefox/
+npm run lint:firefox # build, then Mozilla's add-on linter
+```
+
+## Load it temporarily in Firefox
+
+Temporary add-ons stay loaded until Firefox quits.
+
+**Option A: your normal Firefox profile**
+
+1. `npm run build`
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and pick `dist/firefox/manifest.json`.
+4. After rebuilding, click **Reload** on the add-on's card.
+
+The add-on has a fixed ID, so what you save in the options page survives
+**Reload** and Firefox restarts. Firefox deletes it when the add-on is
+**removed**, so export a copy first.
+
+**Option B: a throwaway profile, reloaded automatically**
+
+```sh
+npm run watch   # terminal 1: rebuilds on every change
+npm start       # terminal 2: opens a clean Firefox with the add-on loaded
+```
+
+`web-ext run` uses a fresh temporary profile every time, so saved data is
+gone when you close it. It's good for testing, not for daily use.
+
+## Open the options page
+
+`about:addons` → **Job Autofill** → **Options** (or the **…** menu → *Manage*,
+then the *Options* tab). Option A's `about:debugging` card has no options
+link, so use `about:addons`.
+
+## Keep the private-data check armed
+
+Export your profile from the options page and move the file to the repo root
+as `profile.local.json` (it is gitignored). Without it, the pre-commit check
+can only block the file by name and warns on every commit.
